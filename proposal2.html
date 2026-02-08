@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background-color: #0a0a2a;
+        }
+
+        /* Capa de la Portada */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f3e5f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .cover-photo {
+            width: 250px;
+            height: 250px;
+            border: 8px solid #c8a2c8;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .open-btn {
+            padding: 15px 30px;
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+            background-color: #a569bd;
+        }
+
+        /* Contenido Principal (Retrato) */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .portrait-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            background: white;
+            border: 15px solid #c8a2c8;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            display: none;
+        }
+
+        h1 { color: #8e44ad; font-size: 1.4rem; margin-bottom: 10px; }
+        
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 2px solid #e1bee7;
+        }
+
+        p { color: #555; font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <audio id="miMusica" src="musica.mp3"></audio>
+
+    <div id="cover">
+        <img src="Us.jpg" alt="Us" class="cover-photo">
+        <h2 style="color: #8e44ad;">ਮੇਰੀ ਜਾਨ ਲਈ, ਜੋ ਸਭ ਤੋਂ ਖਾਸ ਹੈ</h2>
+        <button class="open-btn" onclick="openGift()">Click on me! ❤️</button>
+    </div>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="portrait-frame" id="mainContent">
+        <h1>My cute woman, this is where our love story began</h1>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d690.69710028937!2d-79.05221747880225!3d43.159245880574886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sca!4v1770585604515!5m2!1sen!2sca" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+        <p>This is where I held you and asked you to be my girlfriend and I will do it again without even thinking twice, you are the person I want in my life and my heart belongs to.<br>I love you my cute potato! ❤️</p>
+    </div>
+
+    <script>
+        // 1. FUNCIÓN PARA ABRIR EL REGALO
+        function openGift() {
+            // Intentamos reproducir el audio
+            const audio = document.getElementById('miMusica');
+            if (audio) {
+                audio.play().catch(error => {
+                    console.log("La reproducción automática fue bloqueada o el archivo no existe:", error);
+                });
+            }
+
+            // Desvanecer portada y mostrar contenido
+            document.getElementById('cover').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('cover').style.visibility = 'hidden';
+                document.getElementById('mainContent').style.display = 'block';
+                animate(); // Iniciar fuegos artificiales
+            }, 1000);
+        }
+
+        // 2. LÓGICA DE FUEGOS ARTIFICIALES
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.friction = 0.95;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += 0.05;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            const color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.fillStyle = 'rgba(10, 10, 42, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.05) createFirework();
+            particles.forEach((particle, index) => {
+                if (particle.alpha > 0) {
+                    particle.update();
+                    particle.draw();
+                } else {
+                    particles.splice(index, 1);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
